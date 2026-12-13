@@ -38,18 +38,52 @@ a {
 /* STARFIELD */
 
 .starfield {
-  position: fixed;
+   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
-  opacity: 0.75;
+  background-color: #06142E;
+
   background-image:
-    radial-gradient(2px 2px at 20px 30px, #FFFFFF 50%, transparent 100%),
-    radial-gradient(2px 2px at 100px 150px, #FFFFFF 50%, transparent 100%),
-    radial-gradient(2px 2px at 200px 80px, var(--yellow) 50%, transparent 100%),
-    radial-gradient(1px 1px at 280px 220px, #FFFFFF 50%, transparent 100%),
-    radial-gradient(2px 2px at 350px 100px, var(--blue-light) 50%, transparent 100%);
-  background-size: 400px 300px;
+    /* large yellow pixels */
+    linear-gradient(#FFD84D 0 0),
+    linear-gradient(#FFD84D 0 0),
+
+    /* electric blue pixels */
+    linear-gradient(#3977FF 0 0),
+    linear-gradient(#3977FF 0 0),
+    linear-gradient(#3977FF 0 0),
+
+    /* tiny white pixels */
+    linear-gradient(#F4F6FF 0 0),
+    linear-gradient(#F4F6FF 0 0),
+    linear-gradient(#F4F6FF 0 0),
+    linear-gradient(#F4F6FF 0 0);
+
+  background-size:
+    7px 7px,
+    5px 5px,
+    6px 6px,
+    4px 4px,
+    5px 5px,
+    3px 3px,
+    3px 3px,
+    2px 2px,
+    3px 3px;
+
+  background-position:
+    12% 18%,
+    82% 25%,
+    25% 72%,
+    91% 68%,
+    67% 12%,
+    43% 23%,
+    76% 84%,
+    18% 91%,
+    54% 57%;
+
+  background-repeat: no-repeat;
+  
 }
 
 body > * {
@@ -198,26 +232,50 @@ nav a:hover {
 }
 
 .pixel-planet {
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  background: #E8B93E;
-  box-shadow: 0 0 35px rgba(255, 216, 77, 0.18);
-  display: grid;
-  place-items: center;
-  color: white;
-  font-size: 32px;
-  position: relative;
-  z-index: 2;
+position: absolute;
+  top: 45px;
+  right: 45px;
+  width: 64px;
+  height: 64px;
+  background: #FFD84D;
+  image-rendering: pixelated;
+  box-shadow:
+    16px 0 #FFD84D,
+    32px 0 #FFD84D,
+    48px 16px #FFD84D,
+    48px 32px #FFD84D,
+    32px 48px #FFD84D,
+    16px 48px #FFD84D,
+    0 32px #FFD84D,
+    0 16px #FFD84D,
+    16px 16px #3977FF,
+    32px 16px #3977FF,
+    16px 32px #3977FF,
+    32px 32px #3977FF;
+  transform: scale(0.7);
 }
 
 .pixel-orbit {
   position: absolute;
-  width: 320px;
-  height: 105px;
-  border: 3px dashed var(--blue-light);
-  border-radius: 50%;
-  transform: rotate(-25deg);
+  top: 55px;
+  right: 5px;
+  width: 150px;
+  height: 90px;
+  border: none;
+  background:
+    linear-gradient(#3977FF 0 0) 0 20px / 12px 12px no-repeat,
+    linear-gradient(#3977FF 0 0) 12px 8px / 12px 12px no-repeat,
+    linear-gradient(#3977FF 0 0) 24px 0 / 90px 12px no-repeat,
+    linear-gradient(#3977FF 0 0) 114px 8px / 12px 12px no-repeat,
+    linear-gradient(#3977FF 0 0) 126px 20px / 12px 12px no-repeat,
+    linear-gradient(#3977FF 0 0) 138px 32px / 12px 12px no-repeat,
+    linear-gradient(#3977FF 0 0) 126px 44px / 12px 12px no-repeat,
+    linear-gradient(#3977FF 0 0) 114px 56px / 12px 12px no-repeat,
+    linear-gradient(#3977FF 0 0) 24px 68px / 90px 12px no-repeat,
+    linear-gradient(#3977FF 0 0) 12px 56px / 12px 12px no-repeat,
+    linear-gradient(#3977FF 0 0) 0 44px / 12px 12px no-repeat;
+  transform: rotate(-18deg);
+  pointer-events: none;
 }
 
 .photo-frame {
