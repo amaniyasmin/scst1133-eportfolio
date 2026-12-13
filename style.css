@@ -302,3 +302,50 @@ footer {
     padding: 70px 7%;
   }
 }
+/* CONTINUOUS SPACE BACKGROUND */
+
+body {
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(91, 66, 150, 0.25), transparent 35%),
+    radial-gradient(ellipse at 85% 35%, rgba(48, 82, 140, 0.22), transparent 40%),
+    radial-gradient(ellipse at 40% 75%, rgba(104, 58, 130, 0.18), transparent 40%),
+    #080D20;
+  position: relative;
+  isolation: isolate;
+}
+
+/* STARFIELD THROUGHOUT THE WEBSITE */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, white 50%, transparent 100%),
+    radial-gradient(1px 1px at 30% 70%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 60% 40%, #B8C9FF 50%, transparent 100%),
+    radial-gradient(1px 1px at 80% 80%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 90% 15%, #D8C5FF 50%, transparent 100%);
+
+  background-size: 350px 350px;
+  opacity: 0.65;
+}
+
+/* KEEP THE GALAXY VISIBLE WHILE SCROLLING */
+
+.hero,
+.content-section,
+footer {
+  background: transparent;
+}
+
+/* GLASS-LIKE PROJECT CARDS */
+
+.info-grid article {
+  background: rgba(25, 33, 61, 0.65);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(180, 170, 255, 0.18);
+}
