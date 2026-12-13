@@ -1,12 +1,15 @@
 
+/* =================================
+   YASMIN'S COSMIC PORTFOLIO
+   ================================= */
+
 :root {
-  --navy: #10162B;
-  --navy-light: #19213D;
-  --purple: #9277D8;
-  --blue: #8BB8D8;
-  --silver: #DCE3F2;
-  --cream: #F3EFE8;
-  --muted: #A6AEC5;
+  --space: #080817;
+  --purple: #a78bfa;
+  --pink: #d8a4e8;
+  --blue: #91c9f5;
+  --white: #f5f1ff;
+  --muted: #b5b0cb;
 }
 
 * {
@@ -16,34 +19,68 @@
   scroll-behavior: smooth;
 }
 
+html {
+  background: var(--space);
+}
+
 body {
-  background: var(--navy);
-  color: var(--cream);
+  color: var(--white);
   font-family: 'DM Sans', sans-serif;
   line-height: 1.7;
+  background-color: var(--space);
+  background-image:
+    radial-gradient(ellipse at 15% 12%, rgba(120, 65, 180, .48), transparent 35%),
+    radial-gradient(ellipse at 85% 28%, rgba(45, 95, 170, .38), transparent 38%),
+    radial-gradient(ellipse at 45% 58%, rgba(130, 55, 140, .30), transparent 40%),
+    radial-gradient(ellipse at 80% 90%, rgba(50, 90, 170, .32), transparent 38%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .8;
+  background-image:
+    radial-gradient(2px 2px at 40px 60px, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 120px 180px, #fff 50%, transparent 100%),
+    radial-gradient(2px 2px at 230px 100px, #c9baff 50%, transparent 100%),
+    radial-gradient(1px 1px at 300px 250px, #fff 50%, transparent 100%),
+    radial-gradient(2px 2px at 180px 320px, #a8caff 50%, transparent 100%);
+  background-size: 350px 350px;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
 }
 
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
+/* NAVIGATION */
+
 .navbar {
-  width: 100%;
-  padding: 22px 8%;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 20px 8%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(16, 22, 43, 0.95);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: rgba(8, 8, 23, .72);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,.10);
 }
 
 .logo {
-  font-weight: 700;
   font-size: 22px;
+  font-weight: 700;
   letter-spacing: 3px;
 }
 
@@ -53,18 +90,20 @@ a {
 
 nav {
   display: flex;
-  gap: 30px;
+  gap: 28px;
 }
 
 nav a {
-  font-size: 13px;
   color: var(--muted);
-  transition: 0.3s;
+  font-size: 13px;
+  transition: .3s;
 }
 
 nav a:hover {
-  color: var(--blue);
+  color: var(--pink);
 }
+
+/* HERO */
 
 .hero {
   min-height: 90vh;
@@ -75,9 +114,7 @@ nav a:hover {
   gap: 50px;
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 75% 45%, rgba(91,76,160,0.22), transparent 40%),
-    var(--navy);
+  background: transparent !important;
 }
 
 .hero-text {
@@ -94,7 +131,7 @@ nav a:hover {
 
 .hero h1 {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(42px, 6vw, 76px);
+  font-size: clamp(44px, 6vw, 76px);
   line-height: 1.2;
   margin-bottom: 20px;
 }
@@ -119,17 +156,20 @@ nav a:hover {
 .main-button {
   display: inline-block;
   padding: 13px 25px;
-  background: var(--purple);
+  background: linear-gradient(110deg, #8265d5, #a77acb);
   color: white;
   border-radius: 30px;
   font-size: 13px;
-  transition: 0.3s;
+  transition: .3s;
+  box-shadow: 0 0 25px rgba(145, 105, 220, .25);
 }
 
 .main-button:hover {
-  background: var(--blue);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px rgba(145, 105, 220, .5);
 }
+
+/* PLANET AND ORBITS */
 
 .hero-visual {
   width: 420px;
@@ -142,49 +182,52 @@ nav a:hover {
 
 .planet {
   position: absolute;
-  width: 180px;
-  height: 180px;
+  width: 190px;
+  height: 190px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #B9A1E8, #6957A8, #283B65);
-  box-shadow: 0 0 70px rgba(146,119,216,0.35);
+  background:
+    radial-gradient(circle at 30% 25%, #e3d0ff, #9c7bd0 35%, #55417f 70%, #211a46);
+  box-shadow: 0 0 70px rgba(165, 130, 255, .45);
   display: grid;
   place-items: center;
   font-size: 10px;
   letter-spacing: 3px;
-  color: rgba(255,255,255,0.8);
+  color: white;
 }
 
 .orbit {
   position: absolute;
-  width: 330px;
-  height: 110px;
-  border: 2px solid rgba(139,184,216,0.65);
+  width: 340px;
+  height: 115px;
+  border: 2px solid rgba(190, 170, 255, .65);
   border-radius: 50%;
   transform: rotate(-25deg);
+  box-shadow: 0 0 18px rgba(150, 130, 255, .15);
 }
 
 .orbit-two {
   width: 390px;
-  height: 150px;
-  border-color: rgba(146,119,216,0.45);
+  height: 155px;
+  border-color: rgba(130, 190, 245, .4);
   transform: rotate(35deg);
 }
 
 .moon {
   position: absolute;
-  top: 20px;
-  right: 30px;
+  top: 15px;
+  right: 25px;
   font-size: 55px;
-  color: var(--silver);
+  color: #eee5ff;
+  text-shadow: 0 0 25px #c9baff;
 }
 
 .photo-frame {
   position: absolute;
   bottom: -15px;
   right: -20px;
-  width: 125px;
-  height: 155px;
-  background: var(--navy-light);
+  width: 135px;
+  height: 165px;
+  background: rgba(30, 25, 60, .8);
   border: 2px solid var(--blue);
   border-radius: 65px 65px 15px 15px;
   display: grid;
@@ -193,16 +236,21 @@ nav a:hover {
   padding: 10px;
   font-size: 10px;
   color: var(--muted);
+  box-shadow: 0 0 30px rgba(120, 180, 255, .18);
 }
 
+/* PAGE SECTIONS */
+
 .content-section {
-  padding: 100px 10%;
-  border-top: 1px solid rgba(255,255,255,0.07);
+  padding: 110px 10%;
+  position: relative;
+  background: transparent !important;
+  border-top: 1px solid rgba(255,255,255,.08);
 }
 
 .content-section h2 {
   font-family: 'Playfair Display', serif;
-  font-size: 40px;
+  font-size: clamp(32px, 4vw, 46px);
   margin-bottom: 25px;
 }
 
@@ -212,24 +260,29 @@ nav a:hover {
   margin-bottom: 15px;
 }
 
+/* PROJECT AND LEARNING CARDS */
+
 .info-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: 22px;
   margin-top: 35px;
 }
 
 .info-grid article {
-  background: var(--navy-light);
-  padding: 28px;
-  border: 1px solid rgba(139,184,216,0.15);
-  border-radius: 14px;
-  transition: 0.3s;
+  background: rgba(27, 24, 55, .62);
+  backdrop-filter: blur(12px);
+  padding: 30px;
+  border: 1px solid rgba(190, 170, 255, .20);
+  border-radius: 18px;
+  transition: .35s;
+  box-shadow: 0 10px 35px rgba(0,0,0,.15);
 }
 
 .info-grid article:hover {
-  transform: translateY(-5px);
+  transform: translateY(-7px);
   border-color: var(--purple);
+  box-shadow: 0 12px 40px rgba(130, 100, 210, .18);
 }
 
 .info-grid h3 {
@@ -243,26 +296,18 @@ nav a:hover {
   font-size: 14px;
 }
 
+/* FOOTER */
+
 footer {
-  padding: 30px 10%;
+  padding: 35px 10%;
   text-align: center;
   color: var(--muted);
   font-size: 12px;
-  border-top: 1px solid rgba(255,255,255,0.08);
+  border-top: 1px solid rgba(255,255,255,.10);
+  background: transparent !important;
 }
 
-.stars {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(2px 2px at 20% 30%, white 50%, transparent 100%),
-    radial-gradient(2px 2px at 70% 20%, white 50%, transparent 100%),
-    radial-gradient(1px 1px at 40% 80%, white 50%, transparent 100%),
-    radial-gradient(2px 2px at 85% 65%, white 50%, transparent 100%);
-  background-size: 250px 250px;
-  opacity: 0.55;
-}
+/* MOBILE */
 
 @media (max-width: 800px) {
   .navbar {
@@ -286,7 +331,7 @@ footer {
   .hero-visual {
     width: 320px;
     height: 320px;
-    transform: scale(0.85);
+    transform: scale(.85);
   }
 
   .hero-description {
@@ -299,145 +344,6 @@ footer {
   }
 
   .content-section {
-    padding: 70px 7%;
+    padding: 75px 7%;
   }
-}
-/* CONTINUOUS SPACE BACKGROUND */
-
-body {
-  background:
-    radial-gradient(ellipse at 15% 15%, rgba(91, 66, 150, 0.25), transparent 35%),
-    radial-gradient(ellipse at 85% 35%, rgba(48, 82, 140, 0.22), transparent 40%),
-    radial-gradient(ellipse at 40% 75%, rgba(104, 58, 130, 0.18), transparent 40%),
-    #080D20;
-  position: relative;
-  isolation: isolate;
-}
-
-/* STARFIELD THROUGHOUT THE WEBSITE */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-
-  background-image:
-    radial-gradient(2px 2px at 10% 20%, white 50%, transparent 100%),
-    radial-gradient(1px 1px at 30% 70%, white 50%, transparent 100%),
-    radial-gradient(2px 2px at 60% 40%, #B8C9FF 50%, transparent 100%),
-    radial-gradient(1px 1px at 80% 80%, white 50%, transparent 100%),
-    radial-gradient(2px 2px at 90% 15%, #D8C5FF 50%, transparent 100%);
-
-  background-size: 350px 350px;
-  opacity: 0.65;
-}
-
-/* KEEP THE GALAXY VISIBLE WHILE SCROLLING */
-
-.hero,
-.content-section,
-footer {
-  background: transparent;
-}
-
-/* GLASS-LIKE PROJECT CARDS */
-
-.info-grid article {
-  background: rgba(25, 33, 61, 0.65);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(180, 170, 255, 0.18);
-}
-/* GALAXY GLOW THROUGHOUT THE PAGE */
-
-.content-section {
-  position: relative;
-  overflow: hidden;
-}
-
-.content-section:nth-of-type(odd)::before {
-  content: "";
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  top: 10%;
-  right: -180px;
-  background: radial-gradient(
-    circle,
-    rgba(111, 76, 190, 0.18),
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
-.content-section:nth-of-type(even)::before {
-  content: "";
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  top: 15%;
-  left: -180px;
-  background: radial-gradient(
-    circle,
-    rgba(65, 117, 180, 0.16),
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
-.content-section > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* VISIBLE GALAXY BACKGROUND */
-
-body {
-  background: #080B1C;
-  isolation: isolate;
-}
-
-/* STARFIELD */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(2px 2px at 10% 15%, white 50%, transparent 100%),
-    radial-gradient(2px 2px at 25% 65%, #D9D0FF 50%, transparent 100%),
-    radial-gradient(1px 1px at 45% 30%, white 50%, transparent 100%),
-    radial-gradient(2px 2px at 65% 80%, #B8C9FF 50%, transparent 100%),
-    radial-gradient(1px 1px at 80% 20%, white 50%, transparent 100%),
-    radial-gradient(2px 2px at 92% 55%, #E5C9FF 50%, transparent 100%);
-  background-size: 300px 300px;
-  opacity: 0.85;
-}
-
-/* COLOURED NEBULA CLOUDS */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 15% 20%, rgba(112, 55, 180, 0.30), transparent 45%),
-    radial-gradient(ellipse at 85% 35%, rgba(40, 100, 190, 0.28), transparent 45%),
-    radial-gradient(ellipse at 45% 85%, rgba(160, 65, 145, 0.22), transparent 50%);
-}
-
-/* KEEP CONTENT ABOVE THE BACKGROUND */
-body > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* REMOVE OPAQUE SECTION BACKGROUNDS */
-.hero,
-.content-section,
-footer {
-  background: transparent;
 }
