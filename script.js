@@ -1,38 +1,36 @@
-const startButton = document.getElementById("startButton");
-const startScreen = document.getElementById("startScreen");
-const desktop = document.getElementById("desktop");
 
-startButton.addEventListener("click", () => {
-  startScreen.classList.add("hidden");
-  desktop.classList.remove("hidden");
+// ===================================
+// YASMIN AMANI - PHOTO SELECTOR
+// ===================================
+
+const photos = [
+  "assets/Gambar%20Yasmin%20White%20BG.jpeg",
+  "assets/WhatsApp%20Image%202026-12-13%20at%2012.06.32.jpeg"
+];
+
+let currentPhoto = 0;
+
+const characterPhoto = document.getElementById("characterPhoto");
+const prevButton = document.getElementById("prevPhoto");
+const nextButton = document.getElementById("nextPhoto");
+const photoCounter = document.getElementById("photoCounter");
+
+function showPhoto(index) {
+  currentPhoto = (index + photos.length) % photos.length;
+
+  characterPhoto.src = photos[currentPhoto];
+  photoCounter.textContent =
+    String(currentPhoto + 1).padStart(2, "0") +
+    " / " +
+    String(photos.length).padStart(2, "0");
+}
+
+prevButton.addEventListener("click", () => {
+  showPhoto(currentPhoto - 1);
 });
 
-document.querySelectorAll(".desktop-icon").forEach((icon) => {
-  icon.addEventListener("click", () => {
-    const target = document.getElementById(icon.dataset.window);
-    if (target) target.classList.remove("hidden");
-  });
+nextButton.addEventListener("click", () => {
+  showPhoto(currentPhoto + 1);
 });
 
-document.querySelectorAll(".modal .close").forEach((button) => {
-  button.addEventListener("click", () => {
-    button.closest(".modal").classList.add("hidden");
-  });
-});
-
-document.querySelectorAll(".modal").forEach((modal) => {
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) modal.classList.add("hidden");
-  });
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    document.querySelectorAll(".modal").forEach((modal) => modal.classList.add("hidden"));
-  }
-});
-
-document.getElementById("homeLink").addEventListener("click", (event) => {
-  event.preventDefault();
-  document.querySelectorAll(".modal").forEach((modal) => modal.classList.add("hidden"));
-});
+showPhoto(0);
