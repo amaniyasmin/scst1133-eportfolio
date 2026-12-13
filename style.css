@@ -1,17 +1,18 @@
 
 /* =====================================
-   YASMIN'S PIXEL SPACE PORTFOLIO
+   YASMIN AMANI — PIXEL SPACE PORTFOLIO
    ===================================== */
 
 :root {
-  --background: #101746;
-  --background-light: #19245c;
-  --blue: #4169ff;
-  --blue-light: #7295ff;
-  --yellow: #f5d65c;
-  --white: #f5f5f2;
-  --muted: #aeb9d7;
-  --border: rgba(143, 168, 255, 0.3);
+  --background: #080F2B;
+  --surface: #101B42;
+  --surface-light: #172653;
+  --blue: #315CFF;
+  --blue-light: #7595FF;
+  --yellow: #FFD84D;
+  --white: #F4F6FF;
+  --muted: #A9B6D4;
+  --border: #293B70;
 }
 
 * {
@@ -22,7 +23,7 @@
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--white);
   font-family: 'Space Grotesk', sans-serif;
   line-height: 1.7;
@@ -30,39 +31,44 @@ body {
 }
 
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
-/* PIXEL STARFIELD */
+/* STARFIELD */
 
 .starfield {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
+  opacity: 0.75;
   background-image:
-    radial-gradient(2px 2px at 20px 30px, white 50%, transparent 100%),
-    radial-gradient(2px 2px at 100px 150px, var(--yellow) 50%, transparent 100%),
-    radial-gradient(1px 1px at 200px 80px, white 50%, transparent 100%),
-    radial-gradient(2px 2px at 280px 220px, var(--blue-light) 50%, transparent 100%),
-    radial-gradient(1px 1px at 350px 100px, white 50%, transparent 100%);
+    radial-gradient(2px 2px at 20px 30px, #FFFFFF 50%, transparent 100%),
+    radial-gradient(2px 2px at 100px 150px, #FFFFFF 50%, transparent 100%),
+    radial-gradient(2px 2px at 200px 80px, var(--yellow) 50%, transparent 100%),
+    radial-gradient(1px 1px at 280px 220px, #FFFFFF 50%, transparent 100%),
+    radial-gradient(2px 2px at 350px 100px, var(--blue-light) 50%, transparent 100%);
   background-size: 400px 300px;
-  opacity: 0.85;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* NAVIGATION */
 
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   width: 100%;
   padding: 20px 8%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(16, 23, 70, 0.95);
+  background: rgba(8, 15, 43, 0.96);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(10px);
 }
@@ -87,14 +93,14 @@ nav a {
   color: var(--muted);
   font-family: 'DM Mono', monospace;
   font-size: 11px;
-  transition: 0.3s;
+  transition: 0.25s;
 }
 
 nav a:hover {
   color: var(--yellow);
 }
 
-/* HERO SECTION */
+/* HERO */
 
 .hero {
   min-height: 90vh;
@@ -104,8 +110,7 @@ nav a:hover {
   justify-content: space-between;
   gap: 50px;
   position: relative;
-  background:
-    radial-gradient(circle at 75% 45%, rgba(65, 105, 255, 0.15), transparent 35%);
+  background: transparent;
 }
 
 .hero-text {
@@ -153,16 +158,16 @@ nav a:hover {
   border: 2px solid var(--blue-light);
   font-family: 'DM Mono', monospace;
   font-size: 12px;
-  transition: 0.3s;
   box-shadow: 4px 4px 0 var(--yellow);
+  transition: 0.25s;
 }
 
 .main-button:hover {
   background: var(--yellow);
   color: var(--background);
   border-color: var(--yellow);
-  box-shadow: 2px 2px 0 var(--blue-light);
   transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--blue-light);
 }
 
 .main-button span {
@@ -181,7 +186,7 @@ nav a:hover {
   margin-top: 45px;
 }
 
-/* PIXEL PLANET */
+/* PIXEL PLANET DECORATION */
 
 .hero-visual {
   width: 420px;
@@ -193,24 +198,23 @@ nav a:hover {
 }
 
 .pixel-planet {
-  width: 175px;
-  height: 175px;
+  width: 160px;
+  height: 160px;
   border-radius: 50%;
-  background:
-    linear-gradient(135deg, #f5d65c, #e9a83e 45%, #a56b36);
-  color: white;
+  background: #E8B93E;
+  box-shadow: 0 0 35px rgba(255, 216, 77, 0.18);
   display: grid;
   place-items: center;
-  font-size: 35px;
-  box-shadow: 0 0 45px rgba(245, 214, 92, 0.25);
+  color: white;
+  font-size: 32px;
   position: relative;
   z-index: 2;
 }
 
 .pixel-orbit {
   position: absolute;
-  width: 330px;
-  height: 110px;
+  width: 320px;
+  height: 105px;
   border: 3px dashed var(--blue-light);
   border-radius: 50%;
   transform: rotate(-25deg);
@@ -222,7 +226,7 @@ nav a:hover {
   right: -15px;
   width: 130px;
   height: 155px;
-  background: var(--background-light);
+  background: var(--surface);
   border: 3px solid var(--yellow);
   display: grid;
   place-items: center;
@@ -236,7 +240,7 @@ nav a:hover {
 .pixel-star {
   position: absolute;
   color: var(--yellow);
-  font-size: 30px;
+  font-size: 28px;
 }
 
 .star-one {
@@ -276,7 +280,7 @@ nav a:hover {
 .content-section {
   padding: 100px 10%;
   border-top: 1px solid var(--border);
-  background: rgba(12, 18, 55, 0.45);
+  background: transparent;
 }
 
 .content-section h2 {
@@ -304,17 +308,17 @@ nav a:hover {
 }
 
 .info-grid article {
-  background: var(--background-light);
+  background: var(--surface);
   padding: 28px;
   border: 2px solid var(--border);
-  box-shadow: 4px 4px 0 rgba(65, 105, 255, 0.3);
-  transition: 0.3s;
+  box-shadow: 4px 4px 0 rgba(49, 92, 255, 0.25);
+  transition: 0.25s;
 }
 
 .info-grid article:hover {
   transform: translate(-3px, -3px);
   border-color: var(--yellow);
-  box-shadow: 7px 7px 0 rgba(245, 214, 92, 0.35);
+  box-shadow: 7px 7px 0 rgba(255, 216, 77, 0.25);
 }
 
 .info-grid h3 {
