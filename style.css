@@ -349,3 +349,44 @@ footer {
   backdrop-filter: blur(8px);
   border: 1px solid rgba(180, 170, 255, 0.18);
 }
+/* GALAXY GLOW THROUGHOUT THE PAGE */
+
+.content-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.content-section:nth-of-type(odd)::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  top: 10%;
+  right: -180px;
+  background: radial-gradient(
+    circle,
+    rgba(111, 76, 190, 0.18),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.content-section:nth-of-type(even)::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  top: 15%;
+  left: -180px;
+  background: radial-gradient(
+    circle,
+    rgba(65, 117, 180, 0.16),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.content-section > * {
+  position: relative;
+  z-index: 1;
+}
