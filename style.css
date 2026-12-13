@@ -1,18 +1,19 @@
 
-/* =====================================
+/* ==========================================
    YASMIN AMANI — PIXEL SPACE PORTFOLIO
-   ===================================== */
+   Deep Blue | Electric Blue | Pixel Yellow
+========================================== */
 
 :root {
-  --background: #080F2B;
-  --surface: #101B42;
-  --surface-light: #172653;
-  --blue: #315CFF;
-  --blue-light: #7595FF;
+  --background: #06142E;
+  --surface: #0B1F4A;
+  --surface-light: #102B60;
+  --blue: #3977FF;
+  --blue-light: #78A5FF;
   --yellow: #FFD84D;
   --white: #F4F6FF;
-  --muted: #A9B6D4;
-  --border: #293B70;
+  --muted: #B5C4E0;
+  --border: #244B91;
 }
 
 * {
@@ -23,9 +24,9 @@
 }
 
 body {
-  background-color: var(--background);
+  background: var(--background);
   color: var(--white);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   line-height: 1.7;
   overflow-x: hidden;
 }
@@ -35,63 +36,75 @@ a {
   text-decoration: none;
 }
 
-/* STARFIELD */
+/* ==========================================
+   PIXEL STARFIELD
+========================================== */
 
 .starfield {
-   position: fixed;
+  position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
-  background-color: #06142E;
+  background-color: var(--background);
 
   background-image:
-    /* large yellow pixels */
-    linear-gradient(#FFD84D 0 0),
-    linear-gradient(#FFD84D 0 0),
-
-    /* electric blue pixels */
-    linear-gradient(#3977FF 0 0),
-    linear-gradient(#3977FF 0 0),
-    linear-gradient(#3977FF 0 0),
-
-    /* tiny white pixels */
-    linear-gradient(#F4F6FF 0 0),
-    linear-gradient(#F4F6FF 0 0),
-    linear-gradient(#F4F6FF 0 0),
-    linear-gradient(#F4F6FF 0 0);
+    linear-gradient(var(--yellow) 0 0),
+    linear-gradient(var(--yellow) 0 0),
+    linear-gradient(var(--yellow) 0 0),
+    linear-gradient(var(--blue) 0 0),
+    linear-gradient(var(--blue) 0 0),
+    linear-gradient(var(--blue) 0 0),
+    linear-gradient(var(--blue-light) 0 0),
+    linear-gradient(var(--white) 0 0),
+    linear-gradient(var(--white) 0 0),
+    linear-gradient(var(--white) 0 0),
+    linear-gradient(var(--white) 0 0),
+    linear-gradient(var(--yellow) 0 0),
+    linear-gradient(var(--blue-light) 0 0);
 
   background-size:
+    8px 8px,
+    5px 5px,
+    4px 4px,
     7px 7px,
     5px 5px,
-    6px 6px,
     4px 4px,
-    5px 5px,
+    3px 3px,
     3px 3px,
     3px 3px,
     2px 2px,
-    3px 3px;
+    4px 4px,
+    5px 5px,
+    6px 6px;
 
   background-position:
     12% 18%,
     82% 25%,
+    46% 85%,
     25% 72%,
     91% 68%,
     67% 12%,
     43% 23%,
     76% 84%,
     18% 91%,
-    54% 57%;
+    54% 57%,
+    94% 42%,
+    7% 60%,
+    35% 43%;
 
   background-repeat: no-repeat;
-  
 }
 
-body > * {
+/* Keep website content above the background */
+
+body > *:not(.starfield) {
   position: relative;
   z-index: 1;
 }
 
-/* NAVIGATION */
+/* ==========================================
+   NAVIGATION
+========================================== */
 
 .navbar {
   position: sticky;
@@ -102,13 +115,12 @@ body > * {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(8, 15, 43, 0.96);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(10px);
+  background: rgba(6, 20, 46, 0.97);
+  border-bottom: 2px solid var(--blue);
 }
 
 .logo {
-  font-family: 'DM Mono', monospace;
+  font-family: "DM Mono", monospace;
   font-size: 21px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -125,16 +137,18 @@ nav {
 
 nav a {
   color: var(--muted);
-  font-family: 'DM Mono', monospace;
+  font-family: "DM Mono", monospace;
   font-size: 11px;
-  transition: 0.25s;
+  transition: 0.2s;
 }
 
 nav a:hover {
   color: var(--yellow);
 }
 
-/* HERO */
+/* ==========================================
+   HERO SECTION
+========================================== */
 
 .hero {
   min-height: 90vh;
@@ -149,12 +163,13 @@ nav a:hover {
 
 .hero-text {
   max-width: 580px;
+  position: relative;
   z-index: 2;
 }
 
 .eyebrow {
   color: var(--yellow);
-  font-family: 'DM Mono', monospace;
+  font-family: "DM Mono", monospace;
   font-size: 11px;
   letter-spacing: 2px;
   margin-bottom: 20px;
@@ -190,10 +205,10 @@ nav a:hover {
   background: var(--blue);
   color: white;
   border: 2px solid var(--blue-light);
-  font-family: 'DM Mono', monospace;
+  font-family: "DM Mono", monospace;
   font-size: 12px;
-  box-shadow: 4px 4px 0 var(--yellow);
-  transition: 0.25s;
+  box-shadow: 5px 5px 0 var(--yellow);
+  transition: 0.2s;
 }
 
 .main-button:hover {
@@ -214,85 +229,100 @@ nav a:hover {
 
 .scroll-note {
   color: var(--muted);
-  font-family: 'DM Mono', monospace;
+  font-family: "DM Mono", monospace;
   font-size: 10px;
   letter-spacing: 2px;
   margin-top: 45px;
 }
 
-/* PIXEL PLANET DECORATION */
+/* ==========================================
+   HERO PIXEL DECORATIONS
+========================================== */
 
 .hero-visual {
   width: 420px;
-  height: 420px;
+  height: 440px;
   position: relative;
   flex-shrink: 0;
   display: grid;
   place-items: center;
 }
 
+/* Pixel Saturn */
+
 .pixel-planet {
-position: absolute;
-  top: 45px;
+  position: absolute;
+  z-index: 3;
+  top: 5px;
   right: 45px;
-  width: 64px;
-  height: 64px;
-  background: #FFD84D;
-  image-rendering: pixelated;
+  width: 16px;
+  height: 16px;
+  background: var(--yellow);
+  font-size: 0;
+
   box-shadow:
-    16px 0 #FFD84D,
-    32px 0 #FFD84D,
-    48px 16px #FFD84D,
-    48px 32px #FFD84D,
-    32px 48px #FFD84D,
-    16px 48px #FFD84D,
-    0 32px #FFD84D,
-    0 16px #FFD84D,
-    16px 16px #3977FF,
-    32px 16px #3977FF,
-    16px 32px #3977FF,
-    32px 32px #3977FF;
-  transform: scale(0.7);
+    16px 0 var(--yellow),
+    32px 0 var(--yellow),
+    48px 0 var(--yellow),
+    64px 16px var(--yellow),
+    64px 32px var(--yellow),
+    48px 48px var(--yellow),
+    32px 64px var(--yellow),
+    16px 64px var(--yellow),
+    0 48px var(--yellow),
+    0 32px var(--yellow),
+    0 16px var(--yellow),
+    16px 16px var(--blue),
+    32px 16px var(--blue),
+    16px 32px var(--blue),
+    32px 32px var(--blue);
 }
+
+/* Pixel orbit */
 
 .pixel-orbit {
   position: absolute;
-  top: 55px;
-  right: 5px;
-  width: 150px;
-  height: 90px;
-  border: none;
-  background:
-    linear-gradient(#3977FF 0 0) 0 20px / 12px 12px no-repeat,
-    linear-gradient(#3977FF 0 0) 12px 8px / 12px 12px no-repeat,
-    linear-gradient(#3977FF 0 0) 24px 0 / 90px 12px no-repeat,
-    linear-gradient(#3977FF 0 0) 114px 8px / 12px 12px no-repeat,
-    linear-gradient(#3977FF 0 0) 126px 20px / 12px 12px no-repeat,
-    linear-gradient(#3977FF 0 0) 138px 32px / 12px 12px no-repeat,
-    linear-gradient(#3977FF 0 0) 126px 44px / 12px 12px no-repeat,
-    linear-gradient(#3977FF 0 0) 114px 56px / 12px 12px no-repeat,
-    linear-gradient(#3977FF 0 0) 24px 68px / 90px 12px no-repeat,
-    linear-gradient(#3977FF 0 0) 12px 56px / 12px 12px no-repeat,
-    linear-gradient(#3977FF 0 0) 0 44px / 12px 12px no-repeat;
-  transform: rotate(-18deg);
+  top: 20px;
+  right: 0;
+  width: 170px;
+  height: 100px;
+  z-index: 4;
   pointer-events: none;
+
+  background:
+    linear-gradient(var(--blue) 0 0) 0 24px / 12px 12px no-repeat,
+    linear-gradient(var(--blue) 0 0) 12px 12px / 12px 12px no-repeat,
+    linear-gradient(var(--blue) 0 0) 24px 0 / 108px 12px no-repeat,
+    linear-gradient(var(--blue) 0 0) 132px 12px / 12px 12px no-repeat,
+    linear-gradient(var(--blue) 0 0) 144px 24px / 12px 12px no-repeat,
+    linear-gradient(var(--blue) 0 0) 156px 36px / 12px 12px no-repeat,
+    linear-gradient(var(--blue) 0 0) 144px 48px / 12px 12px no-repeat,
+    linear-gradient(var(--blue) 0 0) 132px 60px / 12px 12px no-repeat,
+    linear-gradient(var(--blue) 0 0) 24px 72px / 108px 12px no-repeat,
+    linear-gradient(var(--blue) 0 0) 12px 60px / 12px 12px no-repeat,
+    linear-gradient(var(--blue) 0 0) 0 48px / 12px 12px no-repeat;
+
+  transform: rotate(-18deg);
 }
 
+/* Portrait frame */
+
 .photo-frame {
-   position: relative;
+  position: relative;
+  z-index: 2;
   width: 280px;
   height: 340px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0B1F4A;
-  border: 4px solid #3977FF;
-  outline: 4px solid #FFD84D;
+  background: var(--surface);
+  border: 4px solid var(--blue);
+  outline: 4px solid var(--yellow);
   outline-offset: 8px;
   box-shadow:
-    12px 12px 0 #06142E,
-    16px 16px 0 #FFD84D;
-  color: #FFD84D;
+    12px 12px 0 var(--background),
+    16px 16px 0 var(--yellow);
+  color: var(--yellow);
   font-family: "DM Mono", monospace;
   font-size: 12px;
   letter-spacing: 2px;
@@ -307,17 +337,18 @@ position: absolute;
   left: 12px;
   width: 12px;
   height: 12px;
-  background: #FFD84D;
+  background: var(--yellow);
   box-shadow:
-    232px 0 #FFD84D,
-    0 292px #FFD84D,
-    232px 292px #FFD84D;
+    232px 0 var(--yellow),
+    0 292px var(--yellow),
+    232px 292px var(--yellow);
 }
 
 .pixel-star {
   position: absolute;
   color: var(--yellow);
   font-size: 28px;
+  z-index: 1;
 }
 
 .star-one {
@@ -337,7 +368,9 @@ position: absolute;
   font-size: 20px;
 }
 
-/* HERO FOOTER */
+/* ==========================================
+   HERO FOOTER
+========================================== */
 
 .hero-footer {
   position: absolute;
@@ -347,21 +380,54 @@ position: absolute;
   display: flex;
   justify-content: space-between;
   color: var(--muted);
-  font-family: 'DM Mono', monospace;
+  font-family: "DM Mono", monospace;
   font-size: 10px;
   letter-spacing: 1px;
 }
 
-/* CONTENT SECTIONS */
+/* ==========================================
+   CONTENT SECTIONS
+========================================== */
 
 .content-section {
-  padding: 100px 10%;
-  border-top: 1px solid var(--border);
-  background: transparent;
+  position: relative;
+  margin: 90px auto;
+  padding: 55px;
+  width: 82%;
+  max-width: 1100px;
+  background: var(--surface);
+  border: 2px solid var(--blue);
+  box-shadow: 8px 8px 0 var(--yellow);
+}
+
+/* Pixel corner decorations */
+
+.content-section::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 25px;
+  width: 65px;
+  height: 7px;
+  background: var(--yellow);
+}
+
+.content-section::after {
+  content: "";
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  width: 10px;
+  height: 10px;
+  background: var(--yellow);
+  box-shadow:
+    -12px 0 var(--blue),
+    0 -12px var(--blue);
 }
 
 .content-section h2 {
-  font-size: clamp(32px, 4vw, 46px);
+  color: var(--white);
+  font-size: clamp(28px, 4vw, 42px);
   margin-bottom: 25px;
 }
 
@@ -375,54 +441,62 @@ position: absolute;
   margin-bottom: 15px;
 }
 
-/* CARDS */
+/* ==========================================
+   LEARNING AND PROJECT CARDS
+========================================== */
 
 .info-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   margin-top: 35px;
 }
 
 .info-grid article {
-  background: var(--surface);
+  position: relative;
+  background: var(--surface-light);
   padding: 28px;
   border: 2px solid var(--border);
-  box-shadow: 4px 4px 0 rgba(49, 92, 255, 0.25);
-  transition: 0.25s;
+  box-shadow: 5px 5px 0 var(--background);
+  transition: 0.2s;
 }
 
 .info-grid article:hover {
   transform: translate(-3px, -3px);
   border-color: var(--yellow);
-  box-shadow: 7px 7px 0 rgba(255, 216, 77, 0.25);
+  box-shadow: 8px 8px 0 var(--background);
 }
 
-.info-grid h3 {
+.info-grid article h3 {
   color: var(--yellow);
   font-size: 17px;
   margin-bottom: 10px;
 }
 
-.info-grid p {
+.info-grid article p {
   color: var(--muted);
   font-size: 14px;
 }
 
-/* FOOTER */
+/* ==========================================
+   FOOTER
+========================================== */
 
 footer {
   padding: 35px 10%;
   text-align: center;
   color: var(--muted);
-  font-family: 'DM Mono', monospace;
+  font-family: "DM Mono", monospace;
   font-size: 11px;
-  border-top: 1px solid var(--border);
+  border-top: 2px solid var(--blue);
+  background: #040D20;
 }
 
-/* MOBILE */
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
 
-@media (max-width: 800px) {
+@media (max-width: 850px) {
   .navbar {
     padding: 18px 5%;
     flex-direction: column;
@@ -438,13 +512,13 @@ footer {
   .hero {
     flex-direction: column;
     text-align: center;
-    padding: 70px 7%;
+    padding: 70px 7% 100px;
   }
 
   .hero-visual {
     width: 320px;
-    height: 320px;
-    transform: scale(0.85);
+    height: 380px;
+    transform: scale(0.9);
   }
 
   .hero-description {
@@ -457,10 +531,44 @@ footer {
   }
 
   .content-section {
-    padding: 75px 7%;
+    width: 86%;
+    padding: 35px;
   }
 
   .hero-footer {
     display: none;
+  }
+}
+
+@media (max-width: 550px) {
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero-visual {
+    transform: scale(0.78);
+    margin: -25px 0;
+  }
+
+  .content-section {
+    width: 88%;
+    padding: 25px;
+    margin: 65px auto;
+  }
+
+  .photo-frame {
+    width: 230px;
+    height: 290px;
+  }
+
+  .photo-frame::before {
+    box-shadow:
+      182px 0 var(--yellow),
+      0 242px var(--yellow),
+      182px 242px var(--yellow);
+  }
+
+  footer {
+    padding: 30px 7%;
   }
 }
