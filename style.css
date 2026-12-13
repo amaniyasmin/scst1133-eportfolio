@@ -390,3 +390,54 @@ footer {
   position: relative;
   z-index: 1;
 }
+
+/* VISIBLE GALAXY BACKGROUND */
+
+body {
+  background: #080B1C;
+  isolation: isolate;
+}
+
+/* STARFIELD */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 10% 15%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 25% 65%, #D9D0FF 50%, transparent 100%),
+    radial-gradient(1px 1px at 45% 30%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 65% 80%, #B8C9FF 50%, transparent 100%),
+    radial-gradient(1px 1px at 80% 20%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 92% 55%, #E5C9FF 50%, transparent 100%);
+  background-size: 300px 300px;
+  opacity: 0.85;
+}
+
+/* COLOURED NEBULA CLOUDS */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(112, 55, 180, 0.30), transparent 45%),
+    radial-gradient(ellipse at 85% 35%, rgba(40, 100, 190, 0.28), transparent 45%),
+    radial-gradient(ellipse at 45% 85%, rgba(160, 65, 145, 0.22), transparent 50%);
+}
+
+/* KEEP CONTENT ABOVE THE BACKGROUND */
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* REMOVE OPAQUE SECTION BACKGROUNDS */
+.hero,
+.content-section,
+footer {
+  background: transparent;
+}
