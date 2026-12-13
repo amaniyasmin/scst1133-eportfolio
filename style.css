@@ -279,20 +279,39 @@ position: absolute;
 }
 
 .photo-frame {
-  position: absolute;
-  bottom: -10px;
-  right: -15px;
-  width: 130px;
-  height: 155px;
-  background: var(--surface);
-  border: 3px solid var(--yellow);
-  display: grid;
-  place-items: center;
+   position: relative;
+  width: 280px;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0B1F4A;
+  border: 4px solid #3977FF;
+  outline: 4px solid #FFD84D;
+  outline-offset: 8px;
+  box-shadow:
+    12px 12px 0 #06142E,
+    16px 16px 0 #FFD84D;
+  color: #FFD84D;
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
   text-align: center;
-  padding: 10px;
-  color: var(--muted);
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
+  overflow: hidden;
+}
+
+.photo-frame::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 12px;
+  height: 12px;
+  background: #FFD84D;
+  box-shadow:
+    232px 0 #FFD84D,
+    0 292px #FFD84D,
+    232px 292px #FFD84D;
 }
 
 .pixel-star {
