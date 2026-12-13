@@ -1,165 +1,119 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SCST1133 Data Engineering e-portfolio">
-  <title>YASMIN.EXE | SCST1133 E-Portfolio</title>
+  <title>Yasmin | Data Engineering Portfolio</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
+
+  <header class="navbar">
+    <a href="#home" class="logo">YASMIN<span>.</span></a>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#journey">Journey</a>
+      <a href="#projects">Projects</a>
+      <a href="#reflections">Reflections</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
   <main>
-    <section class="start-screen" id="startScreen" aria-label="Portfolio start screen">
-      <div class="start-card">
-        <p class="eyebrow">SCST1133 · DATA ENGINEERING</p>
-        <div class="pixel-mark" aria-hidden="true">▦ ▣ ▦</div>
-        <h1>YASMIN<span>.EXE</span></h1>
-        <p class="tagline">A little space to document my learning journey.</p>
-        <button class="start-button" id="startButton">▶ PRESS START</button>
-        <p class="tiny-note">PLAYER 01 · PORTFOLIO VERSION 1.0</p>
-      </div>
-      <div class="start-decoration decor-one">✳</div>
-      <div class="start-decoration decor-two">+</div>
-      <div class="start-decoration decor-three">▧</div>
-    </section>
 
-    <section class="desktop hidden" id="desktop">
-      <header class="topbar">
-        <a class="brand" href="#" id="homeLink">YASMIN.EXE</a>
-        <span>SCST1133 E-PORTFOLIO</span>
-        <span class="player-tag">PLAYER 01</span>
-      </header>
+    <section class="hero" id="home">
+      <div class="stars"></div>
 
-      <div class="desktop-inner">
-        <aside class="desktop-icons" aria-label="Portfolio sections">
-          <button class="desktop-icon" data-window="profileWindow"><span>▣</span>About Me</button>
-          <button class="desktop-icon" data-window="journeyWindow"><span>▤</span>Learning Journey</button>
-          <button class="desktop-icon" data-window="workWindow"><span>▧</span>Selected Work</button>
-          <button class="desktop-icon" data-window="reflectionWindow"><span>✎</span>Reflections</button>
-          <button class="desktop-icon" data-window="summaryWindow"><span>★</span>Course Summary</button>
-          <button class="desktop-icon" data-window="creditsWindow"><span>▥</span>Sources & Credits</button>
-        </aside>
+      <div class="hero-text">
+        <p class="eyebrow">✦ EXPLORING THE WORLD OF DATA</p>
 
-        <section class="window welcome-window">
-          <div class="window-bar"><span>WELCOME.TXT</span><span>● ● ●</span></div>
-          <div class="window-content">
-            <p class="eyebrow">WELCOME TO MY DIGITAL DESKTOP</p>
-            <h2>Hi, I'm <span class="placeholder">[Your name]</span>!</h2>
-            <p>This is my SCST1133 e-portfolio, where I document what I have learned about data engineering, the tools I explored, and the work I completed throughout the course.</p>
-            <p class="hint">Choose an icon on the left to explore each section.</p>
-          </div>
-        </section>
+        <h1>Hello, I'm<br><span>Yasmin Amani.</span></h1>
 
-        <section class="window mini-window">
-          <div class="window-bar"><span>PLAYER_INFO.TXT</span><span>● ● ●</span></div>
-          <div class="window-content compact">
-            <p><strong>PROGRAMME</strong><br>[Your programme]</p>
-            <p><strong>INTERESTS</strong><br>[Your interests]</p>
-            <p><strong>STATUS</strong><br>Learning in progress...</p>
-          </div>
-        </section>
+        <h2>Data Engineering Student</h2>
+
+        <p class="hero-description">
+          A curious mind exploring technology, data and the possibilities
+          of turning information into meaningful discoveries.
+        </p>
+
+        <a href="#about" class="main-button">Explore my universe ↗</a>
       </div>
 
-      <footer class="taskbar">
-        <span>▦ START</span>
-        <span>SCST1133 · DATA ENGINEERING</span>
-        <span>PLAYER 01</span>
-      </footer>
+      <div class="hero-visual">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="planet">SATURN</div>
+        <div class="moon">☾</div>
+        <div class="photo-frame">
+          <span>YOUR PHOTO HERE</span>
+        </div>
+      </div>
     </section>
+
+    <section class="content-section" id="about">
+      <p class="eyebrow">01 / INTRODUCTION</p>
+      <h2>About Me</h2>
+      <p>[Write your personal introduction here.]</p>
+      <p>Programme: Data Engineering</p>
+      <p>University: Universiti Teknologi Malaysia (UTM)</p>
+      <p>[Add your interests, background and professional links.]</p>
+    </section>
+
+    <section class="content-section" id="journey">
+      <p class="eyebrow">02 / EXPLORATION LOG</p>
+      <h2>My Learning Journey</h2>
+      <div class="info-grid">
+        <article><h3>IT Foundations</h3><p>[Add your learning notes.]</p></article>
+        <article><h3>Data Engineering Ecosystem</h3><p>[Add your learning notes.]</p></article>
+        <article><h3>Data Lifecycle</h3><p>[Add your learning notes.]</p></article>
+        <article><h3>Data Acquisition</h3><p>[Add your learning notes.]</p></article>
+        <article><h3>Governance & Ethics</h3><p>[Add your learning notes.]</p></article>
+        <article><h3>Emerging Technologies</h3><p>[Add your learning notes.]</p></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="projects">
+      <p class="eyebrow">03 / MISSION ARCHIVES</p>
+      <h2>Selected Work & Evidence</h2>
+      <div class="info-grid">
+        <article><h3>Figma Prototype</h3><p>[Add project details and link.]</p></article>
+        <article><h3>Industry Talk</h3><p>[Add report and key takeaways.]</p></article>
+        <article><h3>Industry Visit</h3><p>[Add observations and photos.]</p></article>
+        <article><h3>Data Lifecycle Video</h3><p>[Add video link and contribution.]</p></article>
+        <article><h3>Data Acquisition</h3><p>[Add dataset and methodology.]</p></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="reflections">
+      <p class="eyebrow">04 / BEYOND THE MISSION</p>
+      <h2>Reflections</h2>
+      <p>[Describe what you learned, challenges, decisions and improvements.]</p>
+    </section>
+
+    <section class="content-section">
+      <p class="eyebrow">05 / FINAL TRANSMISSION</p>
+      <h2>Course Learning Summary</h2>
+      <p>[Summarise your knowledge, skills and future learning goals.]</p>
+    </section>
+
+    <section class="content-section" id="contact">
+      <p class="eyebrow">06 / MISSION CREDITS</p>
+      <h2>Sources & Contact</h2>
+      <p>[Add your references, acknowledgements and digital tool disclosures.]</p>
+      <p>[Add your GitHub and LinkedIn links.]</p>
+    </section>
+
   </main>
 
-  <!-- Section windows: replace the bracketed prompts with your own writing later. -->
-  <section class="modal hidden" id="profileWindow" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
-    <article class="window modal-window">
-      <div class="window-bar"><span>ABOUT_ME.EXE</span><button class="close" aria-label="Close">×</button></div>
-      <div class="window-content">
-        <h2 id="profileTitle">Home & Professional Profile</h2>
-        <div class="profile-layout">
-          <div class="photo-placeholder">[Add profile photo]</div>
-          <div>
-            <h3>[Your name]</h3>
-            <p>[Introduce yourself as a computing student.]</p>
-            <p>[Write about your programme, skills, interests and career goals.]</p>
-            <p><a href="#" class="placeholder-link">[Add your GitHub link]</a> · <a href="#" class="placeholder-link">[Add your LinkedIn link]</a></p>
-          </div>
-        </div>
-        <p class="note">[Insert the official UTM Faculty of Computing logo here. Keep its original proportions and colours.]</p>
-      </div>
-    </article>
-  </section>
-
-  <section class="modal hidden" id="journeyWindow" role="dialog" aria-modal="true" aria-labelledby="journeyTitle">
-    <article class="window modal-window">
-      <div class="window-bar"><span>LEARNING_JOURNEY.FOLDER</span><button class="close" aria-label="Close">×</button></div>
-      <div class="window-content">
-        <h2 id="journeyTitle">Learning Journey</h2>
-        <p>[Briefly introduce what you learned throughout SCST1133.]</p>
-        <div class="level-grid">
-          <div class="level-card"><b>LEVEL 01</b><h3>IT Foundations</h3><p>[Describe the topics and concepts you learned.]</p></div>
-          <div class="level-card"><b>LEVEL 02</b><h3>Tools & Technologies</h3><p>[Describe the tools and technologies you explored.]</p></div>
-          <div class="level-card"><b>LEVEL 03</b><h3>Data Landscape & Industry</h3><p>[Describe what you learned about data in industry.]</p></div>
-          <div class="level-card"><b>LEVEL 04</b><h3>Data Engineering Lifecycle</h3><p>[Describe the lifecycle and its stages.]</p></div>
-          <div class="level-card"><b>LEVEL 05</b><h3>Data Acquisition</h3><p>[Describe how data is collected and prepared.]</p></div>
-          <div class="level-card"><b>LEVEL 06</b><h3>Governance, Ethics & Emerging Areas</h3><p>[Describe relevant course topics.]</p></div>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <section class="modal hidden" id="workWindow" role="dialog" aria-modal="true" aria-labelledby="workTitle">
-    <article class="window modal-window">
-      <div class="window-bar"><span>MY_WORK.DIR</span><button class="close" aria-label="Close">×</button></div>
-      <div class="window-content">
-        <h2 id="workTitle">Selected Work & Evidence</h2>
-        <p>[Write a short introduction to the work you selected for this portfolio.]</p>
-        <div class="artifact-list">
-          <div class="artifact"><span>▧</span><div><h3>Design Thinking & Figma</h3><p>[Describe the activity, your contribution and the outcome.]</p><a href="#">[Add prototype link]</a></div></div>
-          <div class="artifact"><span>▧</span><div><h3>Industry Talk</h3><p>[Describe the event and the materials you are sharing.]</p><a href="#">[Add poster/report link]</a></div></div>
-          <div class="artifact"><span>▧</span><div><h3>Industry Visit</h3><p>[Describe the visit and what you observed.]</p><a href="#">[Add report/photos link]</a></div></div>
-          <div class="artifact"><span>▧</span><div><h3>Data Engineering Lifecycle Video</h3><p>[Describe the video and your contribution.]</p><a href="#">[Add video link]</a></div></div>
-          <div class="artifact"><span>▧</span><div><h3>Data Acquisition</h3><p>[Describe the dataset, acquisition method and output.]</p><a href="#">[Add dataset/report link]</a></div></div>
-          <div class="artifact"><span>▧</span><div><h3>Other Activities</h3><p>[Add any other relevant course activity, if applicable.]</p><a href="#">[Add evidence link]</a></div></div>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <section class="modal hidden" id="reflectionWindow" role="dialog" aria-modal="true" aria-labelledby="reflectionTitle">
-    <article class="window modal-window">
-      <div class="window-bar"><span>REFLECTIONS.TXT</span><button class="close" aria-label="Close">×</button></div>
-      <div class="window-content">
-        <h2 id="reflectionTitle">Reflections</h2>
-        <p>[Write an introduction about how you reflect on your learning and development.]</p>
-        <div class="reflection-card"><h3>[Artifact / Activity name]</h3><p><b>What I learned:</b> [Describe what you learned.]</p><p><b>Challenge or decision:</b> [Describe a challenge you faced or a decision you made.]</p><p><b>Course connection:</b> [Explain how this connects to a course topic or CLO.]</p><p><b>What I would improve:</b> [Describe what you would do differently next time.]</p></div>
-        <p class="note">[Duplicate this reflection card for each major artifact.]</p>
-      </div>
-    </article>
-  </section>
-
-  <section class="modal hidden" id="summaryWindow" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
-    <article class="window modal-window">
-      <div class="window-bar"><span>COURSE_COMPLETE.SAV</span><button class="close" aria-label="Close">×</button></div>
-      <div class="window-content">
-        <h2 id="summaryTitle">Course Learning Summary</h2>
-        <p>[Summarise the most important knowledge and skills you gained from SCST1133.]</p>
-        <p>[Explain how your understanding of data engineering has changed.]</p>
-        <p>[Write about the skills or topics you want to learn next.]</p>
-        <div class="achievement">★ LEARNING JOURNEY: IN PROGRESS ★</div>
-      </div>
-    </article>
-  </section>
-
-  <section class="modal hidden" id="creditsWindow" role="dialog" aria-modal="true" aria-labelledby="creditsTitle">
-    <article class="window modal-window">
-      <div class="window-bar"><span>CREDITS.TXT</span><button class="close" aria-label="Close">×</button></div>
-      <div class="window-content">
-        <h2 id="creditsTitle">Sources & Acknowledgements</h2>
-        <p>[List the sources of information, datasets, images, code, templates and other materials used in this portfolio.]</p>
-        <p>[Explain how digital tools or AI tools supported your work, following your lecturer's instructions.]</p>
-        <p>[Acknowledge people or teams whose contributions should be credited.]</p>
-      </div>
-    </article>
-  </section>
+  <footer>
+    <p>Designed by Yasmin Amani · 2026</p>
+    <p>Exploring one discovery at a time. ✦</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
